@@ -219,7 +219,6 @@ a:hover {
 }
 
 .nav-dropdown-menu {
-    display: none;
     position: absolute;
     top: calc(100% + 10px);
     left: 50%;
@@ -234,14 +233,15 @@ a:hover {
     z-index: 200;
     /* subtle entrance */
     opacity: 0;
+    visibility: hidden;
     transform: translateX(-50%) translateY(-6px);
     pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
 }
 
 .nav-dropdown.open .nav-dropdown-menu {
-    display: block;
     opacity: 1;
+    visibility: visible;
     transform: translateX(-50%) translateY(0);
     pointer-events: auto;
 }

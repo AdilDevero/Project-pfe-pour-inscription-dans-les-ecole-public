@@ -141,8 +141,6 @@
         </div>
     </footer>
 
-    </script>
-
     {{-- ── Chatbox administrative flottante (no-print) ── --}}
     <div id="admin-chatbox-container" class="no-print" style="position:fixed; bottom:24px; right:24px; z-index:9999; font-family:'Inter', system-ui, -apple-system, sans-serif;">
         <!-- Trigger Button -->
@@ -413,6 +411,37 @@
             window.lucide.createIcons();
         }
     })();
+    </script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const dropdowns = document.querySelectorAll('.nav-dropdown');
+        
+        dropdowns.forEach(dropdown => {
+            const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+            if (trigger) {
+                trigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Close all other dropdowns
+                    dropdowns.forEach(otherDropdown => {
+                        if (otherDropdown !== dropdown) {
+                            otherDropdown.classList.remove('open');
+                        }
+                    });
+                    dropdown.classList.toggle('open');
+                });
+            }
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            dropdowns.forEach(dropdown => {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove('open');
+                }
+            });
+        });
+    });
     </script>
 
     @yield('scripts')
